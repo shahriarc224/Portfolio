@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ComponentType, type FormEvent } from 'react'
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion'
 import { FiArrowDownRight, FiArrowUpRight, FiAward, FiCheck, FiMail, FiMenu, FiPlay, FiSun, FiX } from 'react-icons/fi'
 import { FaAws, FaFacebookF, FaFigma, FaGithub, FaInstagram, FaLinkedinIn, FaLinux, FaPinterestP, FaRedditAlien } from 'react-icons/fa6'
@@ -6,8 +6,6 @@ import { SiArduino, SiC, SiCplusplus, SiCss, SiDocker, SiExpress, SiFlutter, SiF
 import GithubActivity from './components/GithubActivity'
 import ProjectShowcase from './components/ProjectShowcase'
 import { achievements, journeyEntries, newsArticle, newsletters, profiles, projects, skillGroups, socials } from './data/portfolio'
-
-const Shuffle = lazy(() => import('./components/Shuffle'))
 
 function SkillsMarquee() {
   const skills = skillGroups.flatMap((group) => group.items)
@@ -96,9 +94,7 @@ function App() {
         <div className="hero-inner">
           <div className="hero-copy">
             <span className="hero-system-label"><i/> PERSONAL PORTFOLIO · 2026</span>
-            <Suspense fallback={<h1 className="hero-shuffle-title">Hi, I’m&nbsp;Shahriar</h1>}>
-              <Shuffle text="Hi, I’m Shahriar" className="hero-shuffle-title" tag="h1" textAlign="left" effect="slide" shuffleDirection="right" duration={0.35} animationMode="evenodd" shuffleTimes={1} ease="power3.out" stagger={0.03} threshold={0.1} triggerOnce triggerOnHover respectReducedMotion color="var(--orange)" accentColor="#ffd0ad" style={{ whiteSpace: 'normal', textAlign: 'left' }} />
-            </Suspense>
+            <h1 className="hero-shuffle-title"><span className="hero-title-line">Hi, I’m</span><span className="hero-title-line">Shahriar</span></h1>
             <div className="hero-role"><span>&lt; CSE Student /&gt;</span> Aspiring Full-Stack Developer</div>
             <motion.div className="hero-bottom" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, duration: 0.5 }}>
               <p>A Computer Science and Engineering student passionate about building modern, responsive, and user-friendly applications.</p>
