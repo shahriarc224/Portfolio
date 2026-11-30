@@ -4,6 +4,7 @@ import { FiArrowDownRight, FiArrowUpRight, FiAward, FiCheck, FiMail, FiMenu, FiP
 import { FaAws, FaFacebookF, FaFigma, FaGithub, FaInstagram, FaLinkedinIn, FaLinux, FaPinterestP, FaRedditAlien } from 'react-icons/fa6'
 import { SiArduino, SiC, SiCplusplus, SiCss, SiDocker, SiExpress, SiFlutter, SiFramer, SiGit, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiOpenjdk, SiPostgresql, SiPostman, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si'
 import GithubActivity from './components/GithubActivity'
+import ProjectShowcase from './components/ProjectShowcase'
 import { achievements, journeyEntries, newsArticle, newsletters, profiles, projects, skillGroups, socials } from './data/portfolio'
 
 const Shuffle = lazy(() => import('./components/Shuffle'))
@@ -159,12 +160,7 @@ function App() {
         <div className="section-foot dark-foot"><span>02 — EXPERIENCE</span><span>YOUR STORY, IN PROGRESS <i /></span></div>
       </section>
 
-      <section id="work" className="work-section section-anchor">
-        <motion.div className="work-topline" {...reveal}><span className="section-kicker">SELECTED OUTPUT · 03</span><span>2024 — 2026</span></motion.div>
-        <motion.div className="work-title" {...reveal}><motion.h2 {...headlineReveal}>Work<span>.</span></motion.h2><span className="work-arrow"><FiArrowDownRight /></span></motion.div>
-        {projects.length ? <div className="project-grid">{projects.map((project) => <a className="project-card" key={project.title} href={project.href}><span>PROJECT / 0{projects.indexOf(project) + 1}</span><motion.h3 {...headlineReveal}>{project.title}</motion.h3><p>{project.description}</p><FiArrowUpRight /></a>)}</div> : <motion.div className="empty-work" {...reveal}><span className="empty-orbit"><i /><i /><i /></span><div><span className="section-kicker">GOOD THINGS TAKE SHAPE</span><motion.h3 {...headlineReveal}>Projects coming soon<span>.</span></motion.h3><p>This space is ready for the things I build next.</p></div><span className="empty-index">NO. 001<br />IN PROGRESS</span></motion.div>}
-        <div className="section-foot"><span>03 — SELECTED WORK</span><span>MORE SOON <i /></span></div>
-      </section>
+      <ProjectShowcase projects={projects} />
 
       <section id="iot-projects" className="iot-projects-section section-anchor">
         <motion.div className="section-heading" {...reveal}><span className="section-kicker">CONNECTED DEVICES &amp; BUILDS</span><motion.h2 {...headlineReveal}>IoT Projects<span>.</span></motion.h2></motion.div>

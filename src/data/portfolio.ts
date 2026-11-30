@@ -31,7 +31,18 @@ export const socials = [
   { label: 'Reddit', href: 'https://www.reddit.com/user/sam_c224/?screen_view_count=1&ext-referrer=SEO' },
 ]
 
-export const projects: { title: string; description: string; href: string }[] = []
+export type PortfolioProject = {
+  title: string
+  category: string
+  description: string
+  liveUrl?: string
+  sourceUrl?: string
+  videoUrl?: string
+  screenshots?: [string?, string?]
+  technologies?: string[]
+}
+
+export const projects: PortfolioProject[] = []
 
 export const achievements = [
   {
