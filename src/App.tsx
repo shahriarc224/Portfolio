@@ -5,7 +5,7 @@ import { FaAws, FaFacebookF, FaFigma, FaGithub, FaInstagram, FaLinkedinIn, FaLin
 import { SiArduino, SiC, SiCplusplus, SiCss, SiDocker, SiExpress, SiFlutter, SiFramer, SiGit, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiOpenjdk, SiPostgresql, SiPostman, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si'
 import GithubActivity from './components/GithubActivity'
 import ProjectShowcase from './components/ProjectShowcase'
-import { achievements, journeyEntries, newsArticle, newsletters, profiles, projects, skillGroups, socials } from './data/portfolio'
+import { achievements, journeyEntries, newsArticle, newsletters, organizedEvents, profiles, projects, skillGroups, socials } from './data/portfolio'
 
 function SkillsMarquee() {
   const skills = skillGroups.flatMap((group) => group.items)
@@ -184,6 +184,15 @@ function App() {
         <motion.div className="section-heading" {...reveal}><span className="section-kicker">IN THE PRESS · NEWSLETTER FEATURES</span><motion.h2 {...headlineReveal}>Newsletter<span>.</span></motion.h2><p>Newsletter coverage and features.</p></motion.div>
         <div className="newsletter-grid">{newsletters.map((item, index) => <motion.a className="newsletter-card" key={item.src} href={item.src} target="_blank" rel="noreferrer" aria-label={`Open newsletter feature ${index + 1}`} {...reveal} transition={{ ...reveal.transition, delay: index * 0.04 }}><span>#{String(index + 1).padStart(2, '0')}</span><img src={item.src} alt={item.alt} loading="lazy" onError={(event) => event.currentTarget.parentElement?.classList.add('image-unavailable')} /></motion.a>)}</div>
         <div className="section-foot"><span>08 — NEWSLETTER</span><span>{String(newsletters.length).padStart(2, '0')} FEATURES <i /></span></div>
+      </section>
+
+      <section id="events-organized" className="event-organized-section section-anchor">
+        <motion.div className="section-heading" {...reveal}><span className="section-kicker">COMMUNITY · WORKSHOPS · VOLUNTEERING</span><motion.h2 {...headlineReveal}>Events Organized<span>.</span></motion.h2><p>Workshops and community events I’ve been part of.</p></motion.div>
+        <div className="event-organized-grid">{organizedEvents.map((event, index) => <motion.a className="event-organized-card" href={event.src} target="_blank" rel="noreferrer" key={event.title} aria-label={`Open photo: ${event.title}`} {...reveal} transition={{ ...reveal.transition, delay: index * 0.08 }}>
+          <div className={`event-organized-image event-organized-image-${index + 1}`}><img src={event.src} alt={event.alt} loading="lazy" onError={(e) => e.currentTarget.parentElement?.classList.add('image-unavailable')} /><span className="event-image-index">{String(index + 1).padStart(2, '0')}</span></div>
+          <div className="event-organized-copy"><div className="event-organized-meta"><span>{event.role}</span><FiArrowUpRight /></div><motion.h3 {...headlineReveal}>{event.title}</motion.h3><p>{event.description}</p></div>
+        </motion.a>)}</div>
+        <div className="section-foot"><span>09 — EVENTS &amp; COMMUNITY</span><span>{String(organizedEvents.length).padStart(2, '0')} HIGHLIGHTS <i /></span></div>
       </section>
 
       <section id="contact" className="contact-section section-anchor">

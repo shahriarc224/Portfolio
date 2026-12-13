@@ -91,3 +91,20 @@ export const newsletters = [
   { src: '/Images/Achivements/News-letter/WhatsApp%20Image%202026-11-04%20at%206.24.07%20PM%20(4).jpeg', alt: 'Newsletter feature 5' },
   { src: '/Images/Achivements/News-letter/WhatsApp%20Image%202026-11-04%20at%206.24.07%20PM%20(5).jpeg', alt: 'Newsletter feature 6' },
 ]
+
+export const organizedEvents = [
+  {
+    title: 'Robotori STEAM Workshop',
+    role: 'WORKSHOP',
+    description: 'A workshop gathering centered around robotics and STEAM.',
+    src: '/Images/Achivements/Volunteer/Robotori%20Steaming%20with%20workshop%20.jpeg',
+    alt: 'Participants and organizers gathered at the Robotori STEAM workshop',
+  },
+  {
+    title: 'FastRobox 1.0',
+    role: 'VOLUNTEER',
+    description: 'National Robotics & Tech Carnival.',
+    src: '/Images/Achivements/Volunteer/Fast%20Robox%20valunteer.jpeg',
+    alt: 'FastRobox 1.0 National Robotics and Tech Carnival volunteer badge',
+  },
+]
