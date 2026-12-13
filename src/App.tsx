@@ -5,7 +5,7 @@ import { FaAws, FaFacebookF, FaFigma, FaGithub, FaInstagram, FaLinkedinIn, FaLin
 import { SiArduino, SiC, SiCplusplus, SiCss, SiDocker, SiExpress, SiFlutter, SiFramer, SiGit, SiHtml5, SiJavascript, SiMongodb, SiMysql, SiNextdotjs, SiNodedotjs, SiOpenjdk, SiPostgresql, SiPostman, SiPython, SiReact, SiTailwindcss, SiTypescript } from 'react-icons/si'
 import GithubActivity from './components/GithubActivity'
 import ProjectShowcase from './components/ProjectShowcase'
-import { achievements, journeyEntries, newsArticle, newsletters, organizedEvents, profiles, projects, skillGroups, socials } from './data/portfolio'
+import { achievements, iotProjects, journeyEntries, newsArticle, newsletters, organizedEvents, profiles, projects, skillGroups, socials } from './data/portfolio'
 
 function SkillsMarquee() {
   const skills = skillGroups.flatMap((group) => group.items)
@@ -159,8 +159,12 @@ function App() {
       <ProjectShowcase projects={projects} />
 
       <section id="iot-projects" className="iot-projects-section section-anchor">
-        <motion.div className="section-heading" {...reveal}><span className="section-kicker">CONNECTED DEVICES &amp; BUILDS</span><motion.h2 {...headlineReveal}>IoT Projects<span>.</span></motion.h2></motion.div>
-        <div className="section-foot"><span>04 — IOT PROJECTS</span><span>PROJECTS COMING SOON <i /></span></div>
+        <motion.div className="section-heading" {...reveal}><span className="section-kicker">CONNECTED DEVICES &amp; BUILDS</span><motion.h2 {...headlineReveal}>IoT Projects<span>.</span></motion.h2><p>Prototypes and experiments with connected hardware.</p></motion.div>
+        <div className="iot-project-grid">{iotProjects.map((project, index) => <motion.a className="iot-project-card" href={project.src} target="_blank" rel="noreferrer" key={project.title} aria-label={`Open photo: ${project.title}`} {...reveal} transition={{ ...reveal.transition, delay: index * 0.07 }}>
+          <div className="iot-project-image"><img src={project.src} alt={project.alt} loading="lazy" onError={(e) => e.currentTarget.parentElement?.classList.add('image-unavailable')} /><span className="iot-project-number">{String(index + 1).padStart(2, '0')}</span><FiArrowUpRight /></div>
+          <div className="iot-project-copy"><span>{project.category}</span><motion.h3 {...headlineReveal}>{project.title}</motion.h3><p>{project.description}</p></div>
+        </motion.a>)}</div>
+        <div className="section-foot"><span>04 — IOT PROJECTS</span><span>{String(iotProjects.length).padStart(2, '0')} BUILDS <i /></span></div>
       </section>
 
       <GithubActivity />

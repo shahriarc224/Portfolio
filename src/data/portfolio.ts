@@ -108,3 +108,27 @@ export const organizedEvents = [
     alt: 'FastRobox 1.0 National Robotics and Tech Carnival volunteer badge',
   },
 ]
+
+export const iotProjects = [
+  {
+    title: 'Smart Bottle · ESP32',
+    category: 'SMART BOTTLE',
+    description: 'Smart bottle prototype built with an ESP32.',
+    src: '/Images/Achivements/IOT%20Projects/Smart%20Bottle%20with%20esp32%20.jpeg',
+    alt: 'ESP32 smart bottle prototype with sensor wiring and a water container',
+  },
+  {
+    title: 'Smart Bottle · Arduino',
+    category: 'SMART BOTTLE',
+    description: 'Arduino version of the smart bottle prototype.',
+    src: '/Images/Achivements/IOT%20Projects/%20Smart%20Bottle%20with%20arduino%20.jpeg',
+    alt: 'Arduino smart bottle prototype connected to a laptop for development',
+  },
+  {
+    title: 'Traffic Control System',
+    category: 'TRAFFIC SYSTEM',
+    description: 'Electronics prototype for a traffic control system.',
+    src: '/Images/Achivements/IOT%20Projects/Traffic%20Control%20System.jpeg',
+    alt: 'Traffic control system electronics prototype with a lit indicator LED',
+  },
+]
